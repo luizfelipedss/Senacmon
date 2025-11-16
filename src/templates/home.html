@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Senacmon, Home{% endblock %}
+{% block content %}
+<div class="p-4 rounded shadow-sm" style="background-color: green;">
+    <!-- Mensagem personalizada -->
+        {% if user.is_authenticated %}
+            <h1 class="h2 mb-3">🎮 Bem-vindo, {{ user.username }}!</h1>
+            <p class="lead">Seu mundo Senacmon espera por você!</p>
+        {% else %}
+            <h1 class="h3 mb-3 text-white">Bem-vindo ao Senacmon</h1>
+            <p class="text-white">Projeto educativo com Django e PostgreSQL. Faça login e inicie sua partida.</p>
+        {% endif %}
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-light" href="{% url 'game:start' %}">Iniciar Partida</a>
+    <a class="btn btn-outline-light" href="{% url 'game:state' %}">Estado da Partida</a>
+      <a class="btn btn-outline-light" href="about">Sobre</a>
+  </div>
+</div>
+{% endblock %}

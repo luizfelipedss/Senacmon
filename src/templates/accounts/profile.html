@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Perfil do Treinador - Senacmon{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Card Principal do Perfil -->
+        <div class="card shadow-lg border-0">
+            <!-- Cabeçalho do Card -->
+            <div class="card-header bg-primary text-white py-3">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="h3 mb-0">👤 Perfil do Treinador</h1>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="badge bg-success fs-6">Treinador Ativo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row">
+                    <!-- Coluna da Esquerda - Avatar e Info Básica -->
+                    <div class="col-md-4 text-center border-end">
+                        <!-- Avatar -->
+                        <div class="mb-4">
+                            <div class="bg-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width: 120px; height: 120px;">
+                                <span class="h2 text-dark">{{ user.username|first|upper }}</span>
+                            </div>
+                            <!-- Se quiser usar imagem: -->
+                            <!-- <img src="{% static 'images/trainer-avatar.png' %}" alt="Avatar" class="rounded-circle border" style="width: 120px; height: 120px; object-fit: cover;"> -->
+                            <h4 class="text-primary">{{ user.username }}</h4>
+                            <span class="badge bg-info">Treinador Nível 5</span>
+                        </div>
+
+                        <!-- Estatísticas Rápidas -->
+                        <div class="bg-light rounded p-3">
+                            <h6 class="border-bottom pb-2">📊 Status</h6>
+                            <div class="row text-center">
+                                <div class="col-6 mb-2">
+                                    <small>Pokémons</small>
+                                    <div class="h5 text-primary">3</div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small>Vitórias</small>
+                                    <div class="h5 text-success">8</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna da Direita - Informações Detalhadas -->
+                    <div class="col-md-8">
+                        <div class="row mb-4">
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <strong>📧 E-mail:</strong>
+                                    <p class="text-muted">{{ user.email|default:"Não informado" }}</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <strong>🍓 Berries:</strong>
+                                    <p class="text-success fw-bold h5">100</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Descrição do Treinador -->
+                        <div class="mb-4">
+                            <strong>📝 Sobre o Treinador:</strong>
+                            <div class="bg-light rounded p-3 mt-2">
+                                <p class="mb-0 text-muted">
+                                    {% if user.username %}
+                                        {{ user.username }} é um treinador dedicado do Senacmon,
+                                        sempre em busca de novos desafios e Pokémon para capturar.
+                                        Especialista em batalhas estratégicas e com grande potencial!
+                                    {% else %}
+                                        Treinador misterioso pronto para aventuras no mundo Senacmon!
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Informações Adicionais -->
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <strong>🎯 Tipo Preferido:</strong>
+                                    <p class="text-info">Fogo 🔥</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <strong>⭐ Nível do Treinador:</strong>
+                                    <p class="text-warning fw-bold">5</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data de Ingresso -->
+                        <div class="mb-4">
+                            <strong>📅 Treinador desde:</strong>
+                            <p class="text-muted">Novembro de 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estatísticas Detalhadas -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h5 class="border-bottom pb-2">🎮 Estatísticas de Jogo</h5>
+                        <div class="row text-center">
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-primary text-white rounded">
+                                    <div class="h4 mb-1">12</div>
+                                    <small>Batalhas</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-success text-white rounded">
+                                    <div class="h4 mb-1">8</div>
+                                    <small>Vitórias</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-info text-white rounded">
+                                    <div class="h4 mb-1">5</div>
+                                    <small>Capturas</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="p-3 bg-warning text-white rounded">
+                                    <div class="h4 mb-1">3</div>
+                                    <small>Evoluções</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <button class="btn btn-warning btn-lg me-3" disabled>
+                            ✏️ Editar Perfil
+                        </button>
+                        <a href="{% url 'game:start' %}" class="btn btn-success btn-lg me-3">
+                            🎮 Voltar ao Jogo
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                            🏠 Página Inicial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de Pokémon Iniciais (Opcional) -->
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">🔥 Seus Pokémon Iniciais</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4 mb-3">
+                        <div class="bg-danger rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-2"
+                             style="width: 80px; height: 80px;">
+                            <span class="h5">🔥</span>
+                        </div>
+                        <h6>Charmander</h6>
+                        <small class="text-muted">Nível 5</small>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-2"
+                             style="width: 80px; height: 80px;">
+                            <span class="h5">🌿</span>
+                        </div>
+                        <h6>Bulbasaur</h6>
+                        <small class="text-muted">Nível 4</small>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-2"
+                             style="width: 80px; height: 80px;">
+                            <span class="h5">💧</span>
+                        </div>
+                        <h6>Squirtle</h6>
+                        <small class="text-muted">Nível 4</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

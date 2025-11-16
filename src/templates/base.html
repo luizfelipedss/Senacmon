@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Senacmon{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container.main-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            flex: 1; /* Isso faz o conteúdo expandir */
+        }
+
+        /* Footer sempre no final */
+        footer {
+            margin-top: auto;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .main-logo {
+            max-height: 200px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+                <img src="{% static 'senacmon-logo.png' %}"
+                     alt="Senacmon"
+                     height="30"
+                     class="d-inline-block align-top me-2">
+                Senacmon
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">
+                            Sobre o Jogo
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:profile' %}">
+                            Perfil
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+
+                <div class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        <span class="navbar-text me-3">
+                            Olá, <strong class="text-warning">{{ user.username }}</strong>
+                        </span>
+                        <a class="btn btn-outline-warning btn-sm" href="{% url 'accounts:logout' %}">
+                            Sair
+                        </a>
+                    {% else %}
+                        <a class="btn btn-warning btn-sm me-2" href="{% url 'accounts:login' %}">
+                            Entrar
+                        </a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:register' %}">
+                            Registrar
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-container">
+        {% for message in messages %}
+            <div class="alert
+                {% if message.tags == 'error' %}
+                    alert-danger
+                {% elif message.tags == 'debug' %}
+                    alert-secondary
+                {% else %}
+                    alert-{{ message.tags }}
+                {% endif %}
+            " role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <!-- LOGO CENTRAL -->
+        <div class="text-center mb-4">
+            <img src="{% static 'senacmon-logo.png' %}"
+                 alt="Senacmon Logo"
+                 class="img-fluid main-logo">
+        </div>
+
+        {% block content %}
+        <!-- CONTEÚDO PADRÃO CASO NENHUM BLOCO SEJA SOBRESCRITO -->
+        <div class="text-center">
+            <h1 class="display-4 text-success mb-3">Bem-vindo ao Senacmon</h1>
+
+            <p class="lead mb-4">
+                Projeto educativo com Django e PostgreSQL. Faça login e inicie sua partida.
+            </p>
+
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-4 mb-3">
+                    <a href="{% url 'iniciar_partida' %}" class="btn btn-success btn-lg w-100">
+                        Iniciar Partida
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a href="{% url 'estado_partida' %}" class="btn btn-outline-success btn-lg w-100">
+                        Estado da Partida
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a href="{% url 'about' %}" class="btn btn-outline-secondary btn-lg w-100">
+                        Sobre
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Senacmon - Projeto Educativo Django</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
